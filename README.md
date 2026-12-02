@@ -14,7 +14,7 @@ Aplikacja została zaprojektowana w architekturze mikroserwisowej i skonteneryzo
 1. **Frontend (`/frontend`)**: React.js, Vite, Recharts (Wizualizacja danych), Tailwind CSS, shadcn/ui (Stylowanie).
 2. **Backend (`/backend`)**: Node.js, Express.js, Prisma ORM, Zod (Walidacja), JWT & BCrypt (Autoryzacja).
 3. **Baza danych**: PostgreSQL (tabele: `City`, `HousingPrice`, `InterestRate`, `User`).
-4. **Testy aplikacji:** Postman (testy manualne), JEST (testy jednostkowe)
+4. **Testy aplikacji:** Postman (testy manualne), Jest + Supertest (testy jednostkowe i integracyjne)
 
 ## Instrukcja uruchomienia 
 
@@ -166,6 +166,22 @@ Aby zasilić bazę danych informacjami i wygenerować wykresy na pulpicie analit
 
 ---
 
+## Testy
+
+Testy backendu (Jest + Supertest) nie wymagają uruchomionej bazy danych – klient Prisma jest w nich zastępowany atrapą. Komendy uruchamiamy w katalogu `/backend`:
+
+```bash
+npm test                  # wszystkie testy
+npm run test:unit         # tylko jednostkowe
+npm run test:integration  # tylko integracyjne
+```
+
+- **Testy jednostkowe (`tests/unit/`)** – sprawdzają pojedyncze elementy w izolacji: middleware autoryzacji, schematy walidacji Zod, serwis importu cen oraz handlery routera użytkowników (z zamockowanymi zależnościami).
+- **Testy integracyjne (`tests/integration/`)** – wysyłają prawdziwe żądania HTTP do całej aplikacji (`src/app.js`). Przechodzą przez wszystkie warstwy: JWT w ciasteczku, sprawdzanie ról, walidację, routy i serwisy (np. import prawdziwych plików XML z `/backend/data`). Mockowana jest wyłącznie baza danych.
+- **`tests/helpers.js`** – wspólne narzędzia: generowanie tokenów JWT dla ról USER/ADMIN i atrapa klienta Prisma.
+
+---
+
 ## Struktura projektu
 
 Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową (backend) oraz kliencką (frontend), co wpasowuje się w środowisko mikroserwisowe i ułatwia konteneryzację. Poniżej znajduje się drzewo katalogów wraz z opisem najważniejszych warstw architektury.
@@ -180,6 +196,7 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 │   │   └── schema.prisma
 │   ├── prisma.config.js
 │   ├── src
+│   │   ├── app.js
 │   │   ├── config
 │   │   │   └── db.js
 │   │   ├── generated
@@ -202,6 +219,10 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 │   │       ├── exportSchemas.js
 │   │       ├── importSchemas.js
 │   │       └── userSchemas.js
+│   ├── tests
+│   │   ├── helpers.js
+│   │   ├── integration
+│   │   └── unit
 │   └── usersSeed.js
 ├── frontend
 │   ├── components.json
@@ -252,6 +273,8 @@ W części serwerowej zastosowaliśmy czytelny podział odpowiedzialności:
 * **`src/validations/`** – Schematy walidacyjne oparte na bibliotece Zod, gwarantujące poprawność danych trafiających do bazy.
 * **`src/middleware/`** – Oprogramowanie pośredniczące, zawierające głównie logikę bezpiecznej weryfikacji ciasteczek HttpOnly oraz ról użytkowników (JWT).
 * **`prisma/`** – Pliki konfiguracyjne ORM, w tym główny szkielet bazy danych (`schema.prisma`).
+* **`src/app.js` / `src/server.js`** – `app.js` konfiguruje aplikację Express (middleware, routy) i ją eksportuje, a `server.js` jedynie ładuje zmienne środowiskowe i uruchamia serwer. Dzięki temu aplikację można importować w testach.
+* **`tests/`** – Testy jednostkowe i integracyjne (opis w sekcji [Testy](#testy)).
 * **`usersSeed.js`** – Skrypt inicjalizujący (seed), który tworzy konta testowe przy pierwszym uruchomieniu kontenera bazy.
 
 ### Frontend (React / Vite)
