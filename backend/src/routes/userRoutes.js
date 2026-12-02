@@ -9,7 +9,6 @@ const {
 } = require("../middleware/auth");
 
 const bcrypt = require("bcryptjs");
-const { success } = require("zod");
 
 const parseImage = (profilePicture) =>
   profilePicture

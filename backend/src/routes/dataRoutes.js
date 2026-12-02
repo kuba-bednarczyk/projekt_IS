@@ -4,8 +4,8 @@ const router = express.Router();
 
 const { pricesSchema, ratesSchema } = require("../validations/dataSchemas");
 
-// middlware autoryzacji JWT
-const { verifyToken, requireOwnerOrAdmin } = require("../middleware/auth");
+// middleware autoryzacji JWT
+const { verifyToken } = require("../middleware/auth");
 
 // Pobieranie wszystkich miast (idealne do listy rozwijanej na froncie)
 router.get("/cities", verifyToken, async (req, res) => {

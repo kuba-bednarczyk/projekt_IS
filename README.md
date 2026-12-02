@@ -133,7 +133,7 @@ Po wykonaniu tych kroków aplikacja jest gotowa do uruchomienia. Frontend jest d
 
 ### 1. Konta testowe
 
-Do przetestowania wszystkich funkcji systemu przygotwano następujące konta:
+Do przetestowania wszystkich funkcji systemu przygotowano następujące konta:
 
 - **Administrator (pełen dostęp):**
     - **Email:** `admin@test.pl`

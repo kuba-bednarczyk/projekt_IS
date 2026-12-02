@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const yaml = require("yaml");
-const { verifyToken, requireOwnerOrAdmin } = require("../middleware/auth");
+const { verifyToken } = require("../middleware/auth");
 const { generateReport } = require("../services/reportService");
 const { XMLBuilder } = require("fast-xml-parser");
 
@@ -27,7 +27,7 @@ router.get("/json", verifyToken, async (req, res) => {
     console.error("Błąd w endpoint /json:", error);
     res.status(500).json({
       success: false,
-      message: "Nie udało się pobrać miast",
+      message: "Nie udało się wygenerować raportu",
     });
   }
 });
@@ -54,7 +54,7 @@ router.get("/yaml", verifyToken, async (req, res) => {
     console.error("Błąd w endpoint /yaml:", error);
     res.status(500).json({
       success: false,
-      message: "Nie udało się pobrać miast",
+      message: "Nie udało się wygenerować raportu",
     });
   }
 });
@@ -82,7 +82,7 @@ router.get("/xml", verifyToken, async (req, res) => {
     console.error("Błąd w endpoint /xml:", error);
     res.status(500).json({
       success: false,
-      message: "Nie udało się pobrać miast",
+      message: "Nie udało się wygenerować raportu",
     });
   }
 });
