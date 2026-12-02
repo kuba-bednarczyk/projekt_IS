@@ -1,9 +1,9 @@
 const request = require("supertest");
 const express = require("express");
-const prisma = require("../config/db");
-const userRoutes = require("../routes/userRoutes");
+const prisma = require("../../src/config/db");
+const userRoutes = require("../../src/routes/userRoutes");
 
-jest.mock("../config/db", () => ({
+jest.mock("../../src/config/db", () => ({
   user: {
     findMany: jest.fn(),
     findUnique: jest.fn(),
@@ -17,7 +17,7 @@ jest.mock("bcryptjs", () => ({
   hash: jest.fn().mockResolvedValue("hash_secret_hash"),
 }));
 
-jest.mock("../validations/userSchemas", () => ({
+jest.mock("../../src/validations/userSchemas", () => ({
   userSchema: {
     safeParse: (data) => ({ success: true, data }),
     partial: () => ({
@@ -26,7 +26,7 @@ jest.mock("../validations/userSchemas", () => ({
   },
 }));
 
-jest.mock("../middleware/auth", () => ({
+jest.mock("../../src/middleware/auth", () => ({
   verifyToken: (req, res, next) => {
     req.user = { id: 999, role: "ADMIN" };
     next();
