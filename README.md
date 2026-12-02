@@ -188,7 +188,6 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 
 ```bash
 ├── backend
-│   ├── import.js
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── prisma
@@ -258,7 +257,6 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 │   │   └── pages
 │   │       ├── Account.jsx
 │   │       ├── AdminPanel.jsx
-│   │       ├── Calculator.jsx
 │   │       ├── Dashboard.jsx
 │   │       ├── Login.jsx
 │   │       └── Register.jsx

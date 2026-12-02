@@ -32,24 +32,7 @@ const ratesSchema = z.object({
   mend: z.coerce.number().min(1).max(12).default(12),
 });
 
-// /calculator
-const calculatorSchema = z.object({
-  cityId: z.coerce.number().positive(),
-
-  year: z.coerce.number().min(2006).max(2026),
-
-  quarter: z.coerce.number().min(1).max(4).default(1),
-
-  area: z.coerce.number().positive(),
-
-  years: z.coerce.number().min(1).max(40),
-  marketType: z
-    .string()
-    .transform((val) => val.toLowerCase())
-    .pipe(z.enum(["pierwotny", "wtórny"])),
-});
 module.exports = {
   pricesSchema,
   ratesSchema,
-  calculatorSchema,
 };
