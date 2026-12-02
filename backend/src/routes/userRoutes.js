@@ -26,7 +26,7 @@ router.get("/", verifyToken, requireRole("ADMIN"), async (req, res) => {
         nickname: true,
         email: true,
         role: true,
-        password: true,
+        password: false, //nie pobieramy pola hasla
         profilePicture: false,
         createdAt: true,
       },
