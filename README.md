@@ -133,7 +133,7 @@ Po wykonaniu tych kroków aplikacja jest gotowa do uruchomienia. Frontend jest d
 
 ### 1. Konta testowe
 
-Do przetestowania wszystkich funkcji systemu przygotwano następujące konta:
+Do przetestowania wszystkich funkcji systemu przygotowano następujące konta:
 
 - **Administrator (pełen dostęp):**
     - **Email:** `admin@test.pl`
@@ -188,7 +188,6 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 
 ```bash
 ├── backend
-│   ├── import.js
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── prisma
@@ -258,7 +257,6 @@ Aplikacja została zaprojektowana z wyraźnym podziałem na część serwerową 
 │   │   └── pages
 │   │       ├── Account.jsx
 │   │       ├── AdminPanel.jsx
-│   │       ├── Calculator.jsx
 │   │       ├── Dashboard.jsx
 │   │       ├── Login.jsx
 │   │       └── Register.jsx

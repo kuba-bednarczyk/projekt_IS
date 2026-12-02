@@ -26,4 +26,15 @@ describe("Integracja – użytkownicy", () => {
     expect(adminRes.status).toBe(200);
     expect(adminRes.body.data).toHaveLength(1);
   });
+
+  test("GET /api/users nie powinien pobierać z bazy haseł użytkowników", async () => {
+    prisma.user.findMany.mockResolvedValue([]);
+
+    await request(app)
+      .get("/api/users")
+      .set("Cookie", `token=${createToken("ADMIN")}`);
+
+    const { select } = prisma.user.findMany.mock.calls[0][0];
+    expect(select.password).toBeFalsy();
+  });
 });

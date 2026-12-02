@@ -24,7 +24,7 @@ const verifyToken = (req, res, next) => {
   }
 };
 
-// pomocnicze spradzenie roli
+// pomocnicze sprawdzenie roli
 const requireRole = (requiredRole) => {
   return (req, res, next) => {
     if (!req.user) {
@@ -40,7 +40,7 @@ const requireRole = (requiredRole) => {
   };
 };
 
-// pomocnicze sprawdzenie czy uzytkownik ma role user czy admin
+// pomocnicze sprawdzenie: przepuszcza administratora albo właściciela zasobu (req.params.id)
 const requireOwnerOrAdmin = (req, res, next) => {
   if (!req.user) {
     return res.status(401).json({ error: "Odmowa dostępu" });

@@ -9,7 +9,6 @@ const {
 } = require("../middleware/auth");
 
 const bcrypt = require("bcryptjs");
-const { success } = require("zod");
 
 const parseImage = (profilePicture) =>
   profilePicture
@@ -26,7 +25,7 @@ router.get("/", verifyToken, requireRole("ADMIN"), async (req, res) => {
         nickname: true,
         email: true,
         role: true,
-        password: true,
+        password: false, //nie pobieramy pola hasla
         profilePicture: false,
         createdAt: true,
       },

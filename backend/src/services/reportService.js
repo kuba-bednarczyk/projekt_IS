@@ -83,10 +83,6 @@ async function generateReport(queryParams) {
   const rates = await getTableData("interestRate", {
     queryParams: {
       rateType: "ref",
-      // validFrom: {
-      //   gte: new Date(Date.UTC(yearStart, 0, 1)),
-      //   lt: new Date(Date.UTC(yearEnd, 12, 1)),
-      // },
     },
     orderBy: [{ validFrom: "desc" }],
   });
